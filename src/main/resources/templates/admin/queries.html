@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Queries - Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <nav>
+        <a th:href="@{/admin/dashboard}" class="brand">Library Admin</a>
+        <div class="links">
+            <a th:href="@{/admin/books}">Books</a>
+            <a th:href="@{/admin/users}">Users</a>
+            <a th:href="@{/admin/issues}">Issues & Fines</a>
+            <a th:href="@{/admin/queries}" style="color: var(--primary)">Queries</a>
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <button type="submit" class="btn" style="padding: 0.5rem 1rem;">Logout</button>
+            </form>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h2 class="mb-4">User Queries & Messages</h2>
+        
+        <div class="grid">
+            <div class="card" th:each="query : ${queries}">
+                <div class="flex-between mb-4">
+                    <h4 th:text="${query.name}"></h4>
+                    <span class="badge" style="background: rgba(255,255,255,0.1);" th:text="${query.date}"></span>
+                    <span class="badge" th:classappend="${query.status == 'RESOLVED' ? 'returned' : 'issued'}" th:text="${query.status}"></span>
+                </div>
+                <p style="color: var(--primary); font-size: 0.875rem; margin-bottom: 1rem;" th:text="${query.email}"></p>
+                <p th:text="${query.message}"></p>
+                
+                <div th:if="${query.status == 'RESOLVED'}" class="mt-4" style="padding: 1rem; background: rgba(16, 185, 129, 0.1); border-radius: 0.5rem; border: 1px solid rgba(16, 185, 129, 0.2);">
+                    <strong>Admin Response:</strong>
+                    <p th:text="${query.response}"></p>
+                </div>
+                
+                <div th:unless="${query.status == 'RESOLVED'}" class="mt-4" style="border-top: 1px solid var(--border); padding-top: 1rem;">
+                    <form th:action="@{/admin/queries/resolve/{id}(id=${query.id})}" method="post">
+                        <div class="form-group">
+                            <label>Admin Response</label>
+                            <textarea name="response" required rows="3" placeholder="Type your response here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Mark as Resolved</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

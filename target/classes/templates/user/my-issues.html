@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Issues - Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <nav>
+        <a th:href="@{/user/dashboard}" class="brand">Digital Library</a>
+        <div class="links">
+            <a th:href="@{/user/dashboard}">Catalogue</a>
+            <a th:href="@{/user/my-issues}" style="color: var(--primary)">My Issues</a>
+            <a th:href="@{/user/my-queries}">My Queries</a>
+            <a th:href="@{/user/contact}">Contact Us</a>
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <button type="submit" class="btn" style="padding: 0.5rem 1rem;">Logout</button>
+            </form>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h2 class="mb-4">My Issued Books</h2>
+        
+        <div th:if="${param.success}" class="mb-4" style="color: var(--success); text-align: center;">
+            Book successfully issued!
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                        <th>Fine</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="issue : ${issues}">
+                        <td th:text="${issue.book.title}"></td>
+                        <td th:text="${issue.issueDate}"></td>
+                        <td th:text="${issue.dueDate}"></td>
+                        <td th:text="${issue.returnDate}"></td>
+                        <td>
+                            <span class="badge" th:classappend="${issue.status == 'RETURNED' ? 'returned' : 'issued'}" th:text="${issue.status}"></span>
+                        </td>
+                        <td>
+                            <span th:if="${issue.fineAmount > 0}" th:text="${'₹' + issue.fineAmount}" style="color: var(--danger)"></span>
+                            <span th:unless="${issue.fineAmount > 0}" class="text-secondary">-</span>
+                        </td>
+                        <td>
+                            <form th:if="${issue.status == 'ISSUED'}" th:action="@{/user/return/{id}(id=${issue.id})}" method="post">
+                                <button type="submit" class="btn" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">Return</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div th:if="${#lists.isEmpty(issues)}" class="text-center mt-4">
+                <p style="color: var(--text-secondary)">You haven't issued any books yet.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

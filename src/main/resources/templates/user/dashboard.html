@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard - Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <nav>
+        <a th:href="@{/user/dashboard}" class="brand">Digital Library</a>
+        <div class="links">
+            <a th:href="@{/user/dashboard}" style="color: var(--primary)">Catalogue</a>
+            <a th:href="@{/user/my-issues}">My Issues</a>
+            <a th:href="@{/user/my-queries}">My Queries</a>
+            <a th:href="@{/user/contact}">Contact Us</a>
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <button type="submit" class="btn" style="padding: 0.5rem 1rem;">Logout</button>
+            </form>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="flex-between mb-4">
+            <h2>Book Catalogue</h2>
+            <form th:action="@{/user/dashboard}" method="get" style="display: flex; gap: 0.5rem;">
+                <input type="text" name="search" placeholder="Search title, author, category..." style="width: 300px;" th:value="${param.search}" />
+                <button type="submit" class="btn">Search</button>
+            </form>
+        </div>
+
+        <div th:if="${param.reserved}" class="mb-4" style="color: var(--success); text-align: center;">
+            Book successfully reserved!
+        </div>
+
+        <div class="grid">
+            <div class="card" th:each="book : ${books}">
+                <div class="flex-between mb-4">
+                    <span class="badge" style="background: rgba(255,255,255,0.1);" th:text="${book.category}"></span>
+                    <span th:if="${book.availableQuantity > 0}" class="badge returned">Available</span>
+                    <span th:unless="${book.availableQuantity > 0}" class="badge issued">Not Available</span>
+                </div>
+                <h3 th:text="${book.title}"></h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;" th:text="${book.author}"></p>
+                <div class="flex-between mt-4">
+                    <p style="font-size: 0.875rem;">ISBN: <span th:text="${book.isbn}"></span></p>
+                    <a th:href="@{/user/books/{id}(id=${book.id})}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.875rem;">View Details</a>
+                </div>
+            </div>
+        </div>
+        
+        <div th:if="${#lists.isEmpty(books)}" class="text-center mt-4">
+            <p style="color: var(--text-secondary)">No books found matching your criteria.</p>
+        </div>
+    </div>
+</body>
+</html>

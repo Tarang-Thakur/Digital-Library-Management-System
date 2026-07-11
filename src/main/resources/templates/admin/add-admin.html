@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Admin - Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <nav>
+        <a th:href="@{/admin/dashboard}" class="brand">Library Admin</a>
+        <div class="links">
+            <a th:href="@{/admin/books}">Books</a>
+            <a th:href="@{/admin/users}" style="color: var(--primary)">Users</a>
+            <a th:href="@{/admin/issues}">Issues & Fines</a>
+            <a th:href="@{/admin/queries}">Queries</a>
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <button type="submit" class="btn" style="padding: 0.5rem 1rem;">Logout</button>
+            </form>
+        </div>
+    </nav>
+    
+    <div class="container" style="max-width: 500px;">
+        <h2 class="mb-4">Create New Admin User</h2>
+        
+        <div th:if="${error}" class="mb-4 text-center" style="color: var(--danger)" th:text="${error}"></div>
+
+        <div class="card">
+            <form th:action="@{/admin/users/add-admin}" th:object="${user}" method="post">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" th:field="*{name}" required />
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" th:field="*{email}" required />
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" th:field="*{username}" required />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" th:field="*{password}" required />
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%;">Create Admin</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

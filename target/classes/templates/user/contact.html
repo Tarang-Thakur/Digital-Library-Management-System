@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Contact Us - Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <nav>
+        <a th:href="@{/user/dashboard}" class="brand">Digital Library</a>
+        <div class="links">
+            <a th:href="@{/user/dashboard}">Catalogue</a>
+            <a th:href="@{/user/my-issues}">My Issues</a>
+            <a th:href="@{/user/my-queries}">My Queries</a>
+            <a th:href="@{/user/contact}" style="color: var(--primary)">Contact Us</a>
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <button type="submit" class="btn" style="padding: 0.5rem 1rem;">Logout</button>
+            </form>
+        </div>
+    </nav>
+    
+    <div class="container" style="max-width: 600px;">
+        <h2 class="mb-4">Contact Administrator</h2>
+        
+        <div th:if="${param.success}" class="mb-4" style="color: var(--success); text-align: center;">
+            Your query has been sent to the administrator. We will get back to you soon.
+        </div>
+
+        <div class="card">
+            <form th:action="@{/user/contact}" th:object="${query}" method="post">
+                <div class="form-group">
+                    <label>Message / Query</label>
+                    <textarea th:field="*{message}" required rows="5" placeholder="Enter your query here..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">Send Message</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

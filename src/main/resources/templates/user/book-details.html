@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Details - Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <nav>
+        <a th:href="@{/user/dashboard}" class="brand">Digital Library</a>
+        <div class="links">
+            <a th:href="@{/user/dashboard}">Catalogue</a>
+            <a th:href="@{/user/my-issues}">My Issues</a>
+            <a th:href="@{/user/my-queries}">My Queries</a>
+            <a th:href="@{/user/contact}">Contact Us</a>
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <button type="submit" class="btn" style="padding: 0.5rem 1rem;">Logout</button>
+            </form>
+        </div>
+    </nav>
+    
+    <div class="container" style="max-width: 800px;">
+        <div class="card">
+            <div th:if="${param.error}" class="mb-4" style="color: var(--danger); text-align: center;" th:text="${param.error}"></div>
+
+            <div class="flex-between mb-4">
+                <h2 th:text="${book.title}"></h2>
+                <span class="badge" style="font-size: 1rem;" th:classappend="${book.availableQuantity > 0 ? 'returned' : 'issued'}" th:text="${book.availableQuantity > 0 ? 'Available' : 'Currently Issued'}"></span>
+            </div>
+            
+            <div class="grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 2rem;">
+                <div>
+                    <p><strong>Author:</strong> <span th:text="${book.author}"></span></p>
+                    <p><strong>Category:</strong> <span th:text="${book.category}"></span></p>
+                    <p><strong>ISBN:</strong> <span th:text="${book.isbn}"></span></p>
+                </div>
+                <div>
+                    <p><strong>Total Copies:</strong> <span th:text="${book.totalQuantity}"></span></p>
+                    <p><strong>Available Copies:</strong> <span th:text="${book.availableQuantity}"></span></p>
+                </div>
+            </div>
+
+            <div class="flex-between" style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+                <a th:href="@{/user/dashboard}" class="btn" style="background: var(--surface); border: 1px solid var(--border);">Back to Catalogue</a>
+                
+                <div style="display: flex; gap: 1rem;">
+                    <form th:if="${book.availableQuantity > 0}" th:action="@{/user/issue/{id}(id=${book.id})}" method="post">
+                        <button type="submit" class="btn btn-success">Issue Book</button>
+                    </form>
+                    
+                    <form th:unless="${book.availableQuantity > 0}" th:action="@{/user/reserve/{id}(id=${book.id})}" method="post">
+                        <button type="submit" class="btn" style="background: #f59e0b;">Advance Reserve</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

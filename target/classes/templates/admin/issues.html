@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Issues - Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <nav>
+        <a th:href="@{/admin/dashboard}" class="brand">Library Admin</a>
+        <div class="links">
+            <a th:href="@{/admin/books}">Books</a>
+            <a th:href="@{/admin/users}">Users</a>
+            <a th:href="@{/admin/issues}" style="color: var(--primary)">Issues & Fines</a>
+            <a th:href="@{/admin/queries}">Queries</a>
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <button type="submit" class="btn" style="padding: 0.5rem 1rem;">Logout</button>
+            </form>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h2 class="mb-4">Issues & Fines</h2>
+        
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Book</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Fine Amount</th>
+                        <th>Fine Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="issue : ${issues}">
+                        <td th:text="${issue.id}"></td>
+                        <td th:text="${issue.user.username}"></td>
+                        <td th:text="${issue.book.title}"></td>
+                        <td th:text="${issue.issueDate}"></td>
+                        <td th:text="${issue.dueDate}"></td>
+                        <td>
+                            <span class="badge" th:classappend="${issue.status == 'RETURNED' ? 'returned' : 'issued'}" th:text="${issue.status}"></span>
+                        </td>
+                        <td th:text="${'₹' + issue.fineAmount}"></td>
+                        <td>
+                            <span th:if="${issue.fineAmount > 0}">
+                                <span th:if="${issue.finePaid}" class="badge returned">Paid</span>
+                                <span th:unless="${issue.finePaid}" class="badge issued">Unpaid</span>
+                            </span>
+                            <span th:unless="${issue.fineAmount > 0}" class="text-secondary">-</span>
+                        </td>
+                        <td>
+                            <a th:if="${issue.fineAmount > 0 and !issue.finePaid}" th:href="@{/admin/issues/paid/{id}(id=${issue.id})}" class="btn btn-success" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">Mark Paid</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

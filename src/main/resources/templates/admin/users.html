@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Users - Digital Library</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <nav>
+        <a th:href="@{/admin/dashboard}" class="brand">Library Admin</a>
+        <div class="links">
+            <a th:href="@{/admin/books}">Books</a>
+            <a th:href="@{/admin/users}" style="color: var(--primary)">Users</a>
+            <a th:href="@{/admin/issues}">Issues & Fines</a>
+            <a th:href="@{/admin/queries}">Queries</a>
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <button type="submit" class="btn" style="padding: 0.5rem 1rem;">Logout</button>
+            </form>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="flex-between mb-4">
+            <h2>Manage Users</h2>
+            <a th:href="@{/admin/users/add-admin}" class="btn btn-success">Add New Admin</a>
+        </div>
+        
+        <div th:if="${param.success}" class="mb-4 text-center" style="color: var(--success)">
+            Admin successfully created!
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.id}"></td>
+                        <td th:text="${user.name}"></td>
+                        <td th:text="${user.email}"></td>
+                        <td th:text="${user.username}"></td>
+                        <td>
+                            <span class="badge" th:classappend="${user.role == 'ROLE_ADMIN' ? 'returned' : 'issued'}" th:text="${user.role}"></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
